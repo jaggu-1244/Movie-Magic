@@ -1,0 +1,68 @@
+<!-- templates/home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies - MovieMagic</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🎬 MovieMagic</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('home') }}" class="nav-link active">Movies</a>
+                <a href="{{ url_for('tickets') }}" class="nav-link">My Tickets</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+            </div>
+            <div class="nav-user">
+                <span>Welcome, {{ user }} 👋</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="movies-section">
+                <h1>🎬 Now Playing</h1>
+                <div class="movies-grid">
+                    {% for movie_id, movie in movies.items() %}
+                    <div class="movie-card">
+                        <div class="movie-poster">
+                            <img src="{{ url_for('static', filename='images/' + movie.image) }}" alt="{{ movie.title }}">
+                        </div>
+                        <div class="movie-info">
+                            <h3>{{ movie.title }}</h3>
+                            <div class="movie-rating">
+                                <div class="stars">
+                                    <span class="star">★</span><span class="star">★</span>
+                                    <span class="star">★</span><span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                                <span class="rating-value">{{ movie.rating }}</span>
+                            </div>
+                            <p class="movie-genre">{{ movie.genre }}</p>
+                            <p class="movie-duration">{{ movie.duration }}</p>
+                            <div class="movie-price">
+                                <span class="price">INR {{ movie.price }}</span>
+                            </div>
+                            <a href="{{ url_for('booking_page', movie=movie_id) }}" class="btn btn-primary">Book Now</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MovieMagic. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
